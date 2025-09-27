@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Waze Redirect</title>
+  <script>
+    // Runs when the page loads
+    window.onload = function() {
+      // Get query string (?h=geohash123)
+      const params = new URLSearchParams(window.location.search);
+      const geocode = params.get("h");
+
+      if (geocode) {
+        // Build Waze deep link
+        const wazeUrl = "waze://?h=" + geocode + "&n=T&utm_source=waze_website&utm_medium=web-livemap-mobile-openapp-location&utm_campaign=default";
+        // Redirect
+        window.location.href = wazeUrl;
+      } else {
+        document.body.innerHTML = "<h3>Error: no geocode supplied (use ?h=...)</h3>";
+      }
+    }
+  </script>
+</head>
+<body>
+  <p>Redirecting to Waze...</p>
+</body>
+</html>
